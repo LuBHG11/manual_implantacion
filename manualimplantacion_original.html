@@ -1,0 +1,3149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Implantación · Sistema Digital de Gestión de Protestos y Moras · Cámara de Comercio de Ica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy: #16233f;
+            --navy-deep: #0c1526;
+            --navy-soft: #233457;
+            --gold: #c79a3c;
+            --gold-soft: #e4c877;
+            --cream: #f3eede;
+            --paper: #fffcf5;
+            --ink: #2a2620;
+            --ink-soft: #5c564a;
+            --line: #ddd2ae;
+            --burgundy: #8a2e39;
+            --teal: #28564f;
+            --ochre: #a9762f;
+            --admin: var(--navy);
+            --analista: var(--ochre);
+            --entidad: var(--teal);
+            --deudor: var(--burgundy);
+            --front: var(--navy);
+            --back: #4a4336;
+            --radius: 10px;
+            --shadow: 0 14px 40px rgba(12, 21, 38, .16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: var(--ink);
+            background: var(--navy-deep);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Fraunces', serif;
+            margin: 0;
+            color: var(--navy);
+        }
+
+        p {
+            line-height: 1.65;
+            margin: 0 0 14px;
+        }
+
+        ::selection {
+            background: var(--gold-soft);
+            color: var(--navy-deep);
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 296px;
+            min-width: 296px;
+            background: linear-gradient(185deg, var(--navy) 0%, var(--navy-deep) 100%);
+            color: #e9e4d4;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            border-right: 1px solid rgba(199, 154, 60, .25);
+        }
+
+        .brand {
+            padding: 26px 22px 18px;
+            border-bottom: 1px solid rgba(199, 154, 60, .22);
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .seal {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex: none;
+            background: radial-gradient(circle at 35% 30%, rgba(199, 154, 60, .25), transparent 60%);
+        }
+
+        .seal::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(199, 154, 60, .55);
+            border-radius: 50%;
+        }
+
+        .seal span {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--gold-soft);
+            letter-spacing: .5px;
+        }
+
+        .brand-text .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: .14em;
+            color: var(--gold-soft);
+            text-transform: uppercase;
+        }
+
+        .brand-text h1 {
+            font-size: 16.5px;
+            color: #f5f1e2;
+            line-height: 1.25;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .nav-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 10px 24px;
+        }
+
+        .nav-scroll::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .nav-scroll::-webkit-scrollbar-thumb {
+            background: rgba(199, 154, 60, .35);
+            border-radius: 10px;
+        }
+
+        .nav-group {
+            margin-bottom: 6px;
+        }
+
+        .nav-group-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: rgba(233, 228, 212, .45);
+            padding: 14px 12px 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            margin: 1px 4px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13.3px;
+            color: rgba(233, 228, 212, .82);
+            transition: background .15s ease, color .15s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(199, 154, 60, .10);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: rgba(199, 154, 60, .18);
+            color: #fff;
+            border-left-color: var(--gold);
+        }
+
+        .nav-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex: none;
+            background: var(--dot, #c79a3c);
+        }
+
+        .nav-item .n {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            color: rgba(233, 228, 212, .5);
+            min-width: 26px;
+        }
+
+        .sidebar-foot {
+            padding: 14px 20px 18px;
+            border-top: 1px solid rgba(199, 154, 60, .2);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            color: rgba(233, 228, 212, .45);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .main {
+            flex: 1;
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 8%, rgba(199, 154, 60, .10), transparent 45%),
+                var(--navy-deep);
+        }
+
+        .viewport {
+            height: 100%;
+            overflow-y: auto;
+            padding: 44px 6vw 120px;
+            scroll-behavior: smooth;
+        }
+
+        .viewport::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        .viewport::-webkit-scrollbar-thumb {
+            background: rgba(199, 154, 60, .35);
+            border-radius: 10px;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6vw;
+            margin: -44px -6vw 30px;
+            background: linear-gradient(180deg, var(--navy-deep) 78%, transparent);
+            backdrop-filter: blur(2px);
+        }
+
+        .toggle-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid rgba(199, 154, 60, .4);
+            background: rgba(255, 255, 255, .04);
+            color: var(--gold-soft);
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .breadcrumb {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .08em;
+            color: rgba(233, 228, 212, .55);
+            text-transform: uppercase;
+        }
+
+        .progress-wrap {
+            flex: 1;
+            margin: 0 26px;
+            height: 3px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+            transition: width .25s ease;
+        }
+
+        .folio-count {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: rgba(233, 228, 212, .55);
+            white-space: nowrap;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: rise .38s ease;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-card {
+            background: var(--paper);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 154, 60, .18);
+        }
+
+        .page-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--accent, var(--navy));
+        }
+
+        .page-inner {
+            padding: 52px 58px 60px;
+        }
+
+        @media(max-width:640px) {
+            .page-inner {
+                padding: 34px 22px 44px;
+            }
+        }
+
+        .page-kicker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .page-kicker .n {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: .1em;
+            color: var(--accent, var(--navy));
+            border: 1px solid var(--accent, var(--navy));
+            padding: 2px 9px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .page-kicker .role {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+            font-style: italic;
+            margin-bottom: 26px;
+            font-family: 'Fraunces', serif;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, var(--line), transparent);
+            margin: 26px 0;
+        }
+
+        .subhead {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin: 20px 0 8px;
+        }
+
+        .box {
+            border-radius: 9px;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border: 1px solid var(--line);
+            background: #faf6ea;
+        }
+
+        .box h4 {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--accent, var(--navy));
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .box.objetivo {
+            border-left: 4px solid var(--accent, var(--navy));
+        }
+
+        .box.resultado {
+            background: #f2f7f2;
+            border-left: 4px solid var(--teal);
+        }
+
+        .box.resultado h4 {
+            color: var(--teal);
+        }
+
+        .box.validacion {
+            background: #faf1ee;
+            border-left: 4px solid var(--burgundy);
+        }
+
+        .box.validacion h4 {
+            color: var(--burgundy);
+        }
+
+        .box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .steps {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+        }
+
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            gap: 14px;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--line);
+            font-size: 15px;
+        }
+
+        .steps li:last-child {
+            border-bottom: none;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 12.5px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            flex: none;
+            background: var(--accent, var(--navy));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14.5px;
+        }
+
+        .info-table th {
+            text-align: left;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #fff;
+            background: var(--accent, var(--navy));
+            padding: 9px 14px;
+        }
+
+        .info-table th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        .info-table th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        .info-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+        .info-table tr:nth-child(even) td {
+            background: rgba(199, 154, 60, .05);
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .pill {
+            font-size: 13px;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .code-block {
+            background: var(--navy-deep);
+            color: #e4e0cc;
+            border-radius: 9px;
+            padding: 16px 18px;
+            margin: 16px 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12.5px;
+            line-height: 1.7;
+            overflow-x: auto;
+            border: 1px solid rgba(199, 154, 60, .3);
+        }
+
+        .code-block .c {
+            color: #8fae95;
+        }
+
+        .img-slot {
+            margin: 22px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1.5px dashed var(--accent, var(--navy));
+            background: #faf7ee;
+        }
+
+        .img-slot img {
+            width: 100%;
+            display: block;
+        }
+
+        .img-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 38px 20px;
+            text-align: center;
+        }
+
+        .img-fallback .img-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 12px;
+            background: var(--accent, var(--navy));
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: .06em;
+        }
+
+        .img-fallback svg {
+            opacity: .35;
+        }
+
+        .img-fallback p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--ink-soft);
+            max-width: 340px;
+        }
+
+        .img-fallback .path {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--ink-soft);
+            opacity: .7;
+        }
+
+        .pager {
+            max-width: 900px;
+            margin: 34px auto 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .pager button {
+            flex: 1;
+            max-width: 320px;
+            background: rgba(255, 255, 255, .05);
+            color: #f0ead4;
+            border: 1px solid rgba(199, 154, 60, .35);
+            padding: 13px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            transition: background .15s;
+        }
+
+        .pager button:hover:not(:disabled) {
+            background: rgba(199, 154, 60, .16);
+        }
+
+        .pager button:disabled {
+            opacity: .25;
+            cursor: default;
+        }
+
+        .pager button.next-btn {
+            text-align: right;
+            align-items: flex-end;
+        }
+
+        .pager .lbl {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+        }
+
+        .pager .txt {
+            font-weight: 600;
+        }
+
+        .cover-card {
+            background: linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 68%);
+            color: #f4efdd;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 70px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 154, 60, .35);
+        }
+
+        .cover-card::before,
+        .cover-card::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(199, 154, 60, .25);
+            border-radius: 50%;
+        }
+
+        .cover-card::before {
+            width: 520px;
+            height: 520px;
+            top: -260px;
+            right: -180px;
+        }
+
+        .cover-card::after {
+            width: 340px;
+            height: 340px;
+            bottom: -200px;
+            left: -140px;
+        }
+
+        .cover-seal {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            margin: 0 auto 26px;
+            border: 2px solid var(--gold);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 35% 30%, rgba(199, 154, 60, .3), transparent 65%);
+        }
+
+        .cover-seal::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(199, 154, 60, .5);
+            border-radius: 50%;
+        }
+
+        .cover-seal span {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 30px;
+            color: var(--gold-soft);
+        }
+
+        .cover-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-title {
+            font-family: 'Fraunces', serif;
+            font-size: 44px;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-sub {
+            font-size: 18px;
+            font-style: italic;
+            font-family: 'Fraunces', serif;
+            color: #d9d0ac;
+            margin-bottom: 34px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-meta {
+            display: flex;
+            justify-content: center;
+            gap: 34px;
+            flex-wrap: wrap;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12.5px;
+            color: #cdc6a3;
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(199, 154, 60, .25);
+            padding-top: 26px;
+            margin-bottom: 30px;
+        }
+
+        .cover-meta div span {
+            display: block;
+            color: var(--gold-soft);
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .cover-authors {
+            position: relative;
+            z-index: 2;
+            font-size: 13.5px;
+            color: #e4dfc8;
+            line-height: 1.9;
+        }
+
+        .cover-authors b {
+            color: var(--gold-soft);
+            font-weight: 600;
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+            padding: 18px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 17px;
+            color: var(--navy);
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .faq-q .qmark {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .gloss-term {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 15.5px;
+        }
+
+        .chapter-cover {
+            text-align: center;
+            padding: 30px 10px 10px;
+        }
+
+        .chapter-cover .big-n {
+            font-family: 'Fraunces', serif;
+            font-size: 90px;
+            color: rgba(22, 35, 63, .08);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .chapter-cover h2 {
+            font-size: 30px;
+            margin-top: -30px;
+        }
+
+        .chapter-cover .role-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 16px;
+            border-radius: 20px;
+            background: var(--accent, var(--navy));
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .chapter-cover .lede {
+            max-width: 560px;
+            margin: 22px auto 0;
+            font-size: 15.5px;
+            color: var(--ink-soft);
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 9px 4px;
+            border-bottom: 1px dotted var(--line);
+            cursor: pointer;
+            font-size: 14.5px;
+        }
+
+        .toc-list li:hover {
+            color: var(--gold-soft);
+            background: #faf5e6;
+        }
+
+        .toc-list .toc-h {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            padding: 16px 4px 6px;
+            border: none;
+        }
+
+        @media(max-width:900px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                z-index: 50;
+                transform: translateX(-100%);
+                transition: transform .25s ease;
+                box-shadow: 20px 0 40px rgba(0, 0, 0, .4);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .toggle-btn {
+                display: flex;
+            }
+
+            .viewport {
+                padding: 34px 4vw 100px;
+            }
+
+            .page-inner {
+                padding: 32px 24px 40px;
+            }
+
+            .cover-card {
+                padding: 44px 24px;
+            }
+
+            .cover-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="seal"><span>CCI</span></div>
+                <div class="brand-text">
+                    <div class="eyebrow">Cámara de Comercio de Ica</div>
+                    <h1>Manual de Implantación<br>Protestos &amp; Moras</h1>
+                </div>
+            </div>
+            <nav class="nav-scroll" id="navScroll"></nav>
+            <div class="sidebar-foot"><span>v1.0 · Jul 2026</span><span id="pageCounter">01 / 59</span></div>
+        </aside>
+
+        <main class="main">
+            <div class="viewport" id="viewport">
+                <div class="topbar">
+                    <button class="toggle-btn" id="toggleSidebar">☰</button>
+                    <div class="breadcrumb" id="breadcrumb">Portada</div>
+                    <div class="progress-wrap">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="folio-count" id="folioCount">01 / 59</div>
+                </div>
+
+                <div id="pagesRoot">
+
+                    <!-- ============ INICIO ============ -->
+                    <section class="page active" data-group="Inicio" data-role="front" data-label="Portada"
+                        data-num="—">
+                        <div class="cover-card">
+                            <div class="cover-seal"><span>CCI</span></div>
+                            <div class="cover-eyebrow">Cámara de Comercio de Ica</div>
+                            <h1 class="cover-title">Manual de Implantación</h1>
+                            <p class="cover-sub">Sistema Digital de Gestión de Protestos y Moras</p>
+                            <div class="cover-meta">
+                                <div><span>Versión</span>1.0</div>
+                                <div><span>Fecha</span>Julio 2026</div>
+                                <div><span>Proyecto</span>Curso Integrador II</div>
+                                <div><span>Institución</span>Universidad Tecnológica del Perú</div>
+                            </div>
+                            <div class="img-slot"
+                                style="border-color:rgba(199,154,60,.5); background:rgba(255,255,255,.03); text-align:left;">
+                                <img src="imagenes/imp01.png" alt="Diagrama de arquitectura general del sistema"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="img-fallback" style="color:#e4dfc8;">
+                                    <span class="img-num">imp01.png</span>
+                                    <p style="color:#cdc6a3;">Diagrama general de arquitectura del sistema —
+                                        protestos.saidvox.dev</p>
+                                    <span class="path">imagenes/imp01.png</span>
+                                </div>
+                            </div>
+                            <div class="cover-authors">
+                                <b>Desarrollado para</b>
+                                Cámara de Comercio de Ica
+                                <div class="divider" style="background:rgba(199,154,60,.25); margin:16px 0;"></div>
+                                <b>Equipo de desarrollo</b>
+                                Luciana Huamaní · Said López · Tracy Gonzales · Emily
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Inicio" data-role="front" data-label="Control de versiones"
+                        data-num="—">
+                        <div class="page-card" style="--accent:var(--front);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">Preliminares</span><span class="role">Control
+                                        del documento</span></div>
+                                <h2 class="page-title">Control de versiones y aprobaciones</h2>
+                                <p class="page-sub">Trazabilidad de los cambios realizados sobre este manual</p>
+
+                                <div class="subhead">Historial de versiones</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Versión</th>
+                                        <th>Fecha</th>
+                                        <th>Autor(es)</th>
+                                        <th>Descripción del cambio</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1.0</td>
+                                        <td>Julio 2026</td>
+                                        <td>Equipo de Desarrollo</td>
+                                        <td>Elaboración inicial del Manual de Implantación.</td>
+                                    </tr>
+                                </table>
+
+                                <div class="divider"></div>
+                                <div class="subhead">Control de aprobaciones</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Cargo</th>
+                                        <th>Responsable</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Product Owner</td>
+                                        <td>Cámara de Comercio de Ica</td>
+                                        <td>✅ Aprobado</td>
+                                        <td>__________</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Scrum Master</td>
+                                        <td>Equipo de Desarrollo</td>
+                                        <td>✅ Aprobado</td>
+                                        <td>__________</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cliente</td>
+                                        <td>Cámara de Comercio de Ica</td>
+                                        <td>✅ Aprobado</td>
+                                        <td>__________</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Inicio" data-role="front" data-label="Tabla de contenido"
+                        data-num="—">
+                        <div class="page-card" style="--accent:var(--front);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">Preliminares</span><span class="role">Mapa del
+                                        manual</span></div>
+                                <h2 class="page-title">Tabla de contenido</h2>
+                                <p class="page-sub">Haz clic en cualquier apartado para ir directo a esa página</p>
+                                <ul class="toc-list" id="tocList"></ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 1 · INTRODUCCIÓN ============ -->
+                    <section class="page" data-group="Capítulo 1 · Introducción" data-role="admin"
+                        data-label="Introducción al capítulo" data-num="1.0">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">01</div>
+                                    <h2>Introducción</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--admin); background:var(--admin);">Fundamentos del
+                                        manual</span>
+                                    <p class="lede">Este manual describe el proceso técnico completo para instalar,
+                                        configurar, desplegar, asegurar y mantener el Sistema Digital de Gestión de
+                                        Protestos y Moras, desde la preparación del entorno de servidor hasta la
+                                        operación en producción, dirigido al personal técnico responsable de la
+                                        implantación en la Cámara de Comercio de Ica.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 1 · Introducción" data-role="admin"
+                        data-label="1.1 Objetivo del manual" data-num="1.1">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">1.1</span><span
+                                        class="role">Introducción</span></div>
+                                <h2 class="page-title">Objetivo del manual</h2>
+                                <p class="page-sub">Qué buscamos lograr con esta guía</p>
+                                <p>El presente Manual de Implantación tiene como finalidad guiar al personal técnico en
+                                    el proceso de instalación, configuración, despliegue, aseguramiento y mantenimiento
+                                    del Sistema Digital de Gestión de Protestos y Moras, garantizando una puesta en
+                                    producción ordenada, replicable y documentada.</p>
+                                <p>Asimismo, busca estandarizar los procedimientos de instalación y mantenimiento,
+                                    reducir el riesgo de errores durante la implantación, y dejar establecida una
+                                    estrategia institucional de sostenibilidad del sistema a lo largo del tiempo.</p>
+                                <div class="box objetivo">
+                                    <h4>En síntesis</h4>
+                                    <p>Guiar la implantación · Estandarizar procedimientos técnicos · Asegurar la
+                                        continuidad operativa · Establecer una estrategia de mantenimiento sostenible.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 1 · Introducción" data-role="admin"
+                        data-label="1.2 Alcance" data-num="1.2">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">1.2</span><span
+                                        class="role">Introducción</span></div>
+                                <h2 class="page-title">Alcance</h2>
+                                <p class="page-sub">Qué cubre y qué no cubre este documento</p>
+                                <p>Este manual cubre el ciclo completo de implantación técnica del sistema:
+                                    arquitectura, requisitos, instalación, despliegue, configuración inicial, seguridad,
+                                    mantenimiento, monitoreo, recuperación ante desastres y soporte técnico.</p>
+                                <div class="pill-list">
+                                    <span class="pill">✔ Arquitectura y componentes</span>
+                                    <span class="pill">✔ Instalación en servidor</span>
+                                    <span class="pill">✔ Configuración de base de datos y servicios</span>
+                                    <span class="pill">✔ Despliegue por ambientes</span>
+                                    <span class="pill">✔ Seguridad y respaldo</span>
+                                    <span class="pill">✔ Mantenimiento y monitoreo</span>
+                                </div>
+                                <p>No cubre el uso funcional del sistema por parte de los usuarios finales
+                                    (Administrador, Analista, Entidad Financiera, Deudor); dicho contenido se encuentra
+                                    en el <b>Manual de Usuario</b> correspondiente.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 1 · Introducción" data-role="admin"
+                        data-label="1.3 Audiencia" data-num="1.3">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">1.3</span><span
+                                        class="role">Introducción</span></div>
+                                <h2 class="page-title">Audiencia</h2>
+                                <p class="page-sub">A quién está dirigido este manual</p>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Perfil</th>
+                                        <th>Uso del manual</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Administrador de infraestructura / DevOps</td>
+                                        <td>Instalación, despliegue, configuración de servidores y seguridad.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Desarrollador / Equipo técnico</td>
+                                        <td>Configuración de backend, frontend, base de datos y variables de entorno.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Soporte técnico institucional</td>
+                                        <td>Mantenimiento, monitoreo y atención de incidentes.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cámara de Comercio de Ica (área de TI)</td>
+                                        <td>Supervisión general de la operación del sistema en producción.</td>
+                                    </tr>
+                                </table>
+                                <div class="box validacion">
+                                    <h4>Requisito previo</h4>
+                                    <p>Se recomienda que el lector tenga conocimientos básicos de administración de
+                                        servidores Linux, línea de comandos, bases de datos relacionales y control de
+                                        versiones con Git.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 2 · ARQUITECTURA ============ -->
+                    <section class="page" data-group="Capítulo 2 · Arquitectura del Sistema" data-role="analista"
+                        data-label="Introducción al capítulo" data-num="2.0">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">02</div>
+                                    <h2>Arquitectura del Sistema</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--analista); background:var(--analista);">Diseño
+                                        técnico</span>
+                                    <p class="lede">El sistema está construido bajo una arquitectura cliente-servidor
+                                        desacoplada, compuesta por un frontend en React, servicios backend, una base de
+                                        datos relacional PostgreSQL gestionada mediante Supabase, almacenamiento de
+                                        archivos en Supabase Storage, autenticación basada en JWT y control de versiones
+                                        mediante GitHub.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 2 · Arquitectura del Sistema" data-role="analista"
+                        data-label="2.1 Arquitectura general y lógica" data-num="2.1">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">2.1</span><span
+                                        class="role">Arquitectura</span></div>
+                                <h2 class="page-title">Arquitectura general y lógica</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Describir los niveles lógicos que componen el sistema y la forma en que
+                                        interactúan entre sí.</p>
+                                </div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp02.png" alt="Arquitectura lógica del sistema"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 02</span>
+                                        <p>Diagrama de arquitectura lógica: capa de presentación, capa de servicios y
+                                            capa de datos.</p><span class="path">imagenes/imp02.png</span>
+                                    </div>
+                                </div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Capa</th>
+                                        <th>Componente</th>
+                                        <th>Responsabilidad</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Presentación</td>
+                                        <td>Frontend React</td>
+                                        <td>Interfaz de usuario para los cuatro perfiles del sistema.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Servicios</td>
+                                        <td>API / Backend</td>
+                                        <td>Lógica de negocio, validaciones, autenticación y autorización.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Datos</td>
+                                        <td>PostgreSQL (Supabase)</td>
+                                        <td>Persistencia de protestos, solicitudes, usuarios y auditoría.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Archivos</td>
+                                        <td>Supabase Storage</td>
+                                        <td>Almacenamiento de documentos adjuntos y formatos.</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Un sistema desacoplado, escalable y mantenible, en el que cada capa puede
+                                        evolucionar de forma independiente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 2 · Arquitectura del Sistema" data-role="analista"
+                        data-label="2.2 Arquitectura física y de red" data-num="2.2">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">2.2</span><span
+                                        class="role">Arquitectura</span></div>
+                                <h2 class="page-title">Arquitectura física y de red</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Describir el despliegue físico de los componentes y su interacción a través de la
+                                        red.</p>
+                                </div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp03.png" alt="Diagrama de despliegue"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 03</span>
+                                        <p>Diagrama de despliegue: cliente, balanceador/hosting, servidor de aplicación
+                                            y servicios Supabase.</p><span class="path">imagenes/imp03.png</span>
+                                    </div>
+                                </div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Cliente</td>
+                                        <td>Navegador web del usuario, consume el frontend vía HTTPS.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Hosting Frontend</td>
+                                        <td>Servidor o CDN donde se publica la aplicación React compilada.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Servidor de Aplicación</td>
+                                        <td>Instancia que ejecuta el backend (Node.js) y expone la API REST.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supabase (Cloud)</td>
+                                        <td>Base de datos PostgreSQL gestionada, autenticación y almacenamiento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GitHub</td>
+                                        <td>Repositorio de código fuente e integración continua.</td>
+                                    </tr>
+                                </table>
+                                <div class="box validacion">
+                                    <h4>Consideración de red</h4>
+                                    <p>Todo el tráfico entre cliente, servidor de aplicación y Supabase debe circular
+                                        mediante HTTPS/TLS, con los puertos y firewalls detallados en el Capítulo 3.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 2 · Arquitectura del Sistema" data-role="analista"
+                        data-label="2.3 Componentes: Frontend y Backend" data-num="2.3">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">2.3</span><span
+                                        class="role">Arquitectura</span></div>
+                                <h2 class="page-title">Componentes: Frontend y Backend</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Componente</th>
+                                        <th>Tecnología</th>
+                                        <th>Función</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Frontend</td>
+                                        <td>React</td>
+                                        <td>Construye la interfaz de los cuatro portales (Administrador, Analista,
+                                            Entidad Financiera, Deudor) y consume la API mediante peticiones HTTP
+                                            autenticadas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Backend</td>
+                                        <td>Node.js / API REST</td>
+                                        <td>Expone los endpoints de negocio, valida datos, aplica reglas de autorización
+                                            por rol y se comunica con la base de datos.</td>
+                                    </tr>
+                                </table>
+                                <p>El Frontend se construye como una aplicación de página única (SPA), se compila a
+                                    archivos estáticos y se publica en un servicio de hosting o CDN. El Backend expone
+                                    servicios RESTful consumidos por el Frontend y protegidos mediante tokens JWT.</p>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp04.png" alt="Estructura de carpetas del proyecto"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 04</span>
+                                        <p>Estructura de carpetas del repositorio (frontend/ y backend/).</p><span
+                                            class="path">imagenes/imp04.png</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 2 · Arquitectura del Sistema" data-role="analista"
+                        data-label="2.4 Componentes: datos, autenticación y repositorio" data-num="2.4">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">2.4</span><span
+                                        class="role">Arquitectura</span></div>
+                                <h2 class="page-title">Componentes: PostgreSQL, Supabase, Storage, JWT y GitHub</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Componente</th>
+                                        <th>Función dentro del sistema</th>
+                                    </tr>
+                                    <tr>
+                                        <td>PostgreSQL</td>
+                                        <td>Motor de base de datos relacional que almacena protestos, solicitudes,
+                                            usuarios, entidades financieras y registros de auditoría.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supabase</td>
+                                        <td>Plataforma que gestiona la base de datos PostgreSQL, la autenticación y
+                                            expone APIs auxiliares en tiempo real.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Supabase Storage</td>
+                                        <td>Servicio de almacenamiento de archivos utilizado para los documentos
+                                            adjuntos de las solicitudes.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>JWT (JSON Web Token)</td>
+                                        <td>Mecanismo de autenticación y autorización; identifica al usuario y su rol en
+                                            cada petición.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GitHub</td>
+                                        <td>Repositorio de control de versiones del código fuente y punto de partida de
+                                            los flujos de integración y despliegue.</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Una infraestructura basada en servicios gestionados que reduce la carga operativa
+                                        y facilita la escalabilidad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 3 · REQUISITOS ============ -->
+                    <section class="page" data-group="Capítulo 3 · Requisitos de Implantación" data-role="entidad"
+                        data-label="Introducción al capítulo" data-num="3.0">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">03</div>
+                                    <h2>Requisitos de Implantación</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--entidad); background:var(--entidad);">Condiciones
+                                        previas</span>
+                                    <p class="lede">Antes de iniciar la instalación, es necesario verificar que el
+                                        entorno cumpla con los requisitos mínimos de hardware, software, red y seguridad
+                                        descritos en este capítulo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 3 · Requisitos de Implantación" data-role="entidad"
+                        data-label="3.1 Requisitos de hardware y software" data-num="3.1">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">3.1</span><span class="role">Requisitos</span>
+                                </div>
+                                <h2 class="page-title">Requisitos de hardware y software</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th colspan="2">Hardware mínimo del servidor</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Procesador</td>
+                                        <td>2 vCPU o superior</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Memoria RAM</td>
+                                        <td>4 GB mínimo (8 GB recomendado)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Almacenamiento</td>
+                                        <td>40 GB SSD mínimo</td>
+                                    </tr>
+                                </table>
+                                <table class="info-table">
+                                    <tr>
+                                        <th colspan="2">Software base</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Sistema Operativo</td>
+                                        <td>Ubuntu Server 22.04 LTS o superior</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Runtime</td>
+                                        <td>Node.js 18 LTS o superior</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gestor de paquetes</td>
+                                        <td>npm o yarn</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Control de versiones</td>
+                                        <td>Git</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Proxy web</td>
+                                        <td>Nginx (recomendado como proxy inverso)</td>
+                                    </tr>
+                                </table>
+                                <table class="info-table">
+                                    <tr>
+                                        <th colspan="2">Navegadores compatibles (cliente)</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Principal</td>
+                                        <td>Google Chrome (actualizado)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Alternativos</td>
+                                        <td>Microsoft Edge · Mozilla Firefox</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 3 · Requisitos de Implantación" data-role="entidad"
+                        data-label="3.2 Dependencias, puertos y red" data-num="3.2">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">3.2</span><span class="role">Requisitos</span>
+                                </div>
+                                <h2 class="page-title">Dependencias, puertos y requisitos de red</h2>
+                                <div class="subhead">Dependencias principales del proyecto</div>
+                                <div class="pill-list">
+                                    <span class="pill">express</span><span class="pill">pg</span><span
+                                        class="pill">jsonwebtoken</span>
+                                    <span class="pill">bcrypt</span><span class="pill">dotenv</span><span
+                                        class="pill">cors</span>
+                                    <span class="pill">@supabase/supabase-js</span><span class="pill">multer</span><span
+                                        class="pill">react</span><span class="pill">react-router-dom</span>
+                                </div>
+                                <div class="subhead">Puertos utilizados</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Puerto</th>
+                                        <th>Servicio</th>
+                                    </tr>
+                                    <tr>
+                                        <td>443</td>
+                                        <td>HTTPS (acceso público al Frontend)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>80</td>
+                                        <td>HTTP (redirección automática a HTTPS)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3000 / 4000</td>
+                                        <td>API Backend (uso interno, detrás del proxy inverso)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5432</td>
+                                        <td>PostgreSQL (acceso restringido, gestionado por Supabase)</td>
+                                    </tr>
+                                </table>
+                                <div class="box validacion">
+                                    <h4>Requisitos de red</h4>
+                                    <p>Conexión estable a Internet · Certificado SSL/TLS válido · Resolución DNS
+                                        configurada para el dominio del sistema · Firewall que exponga únicamente los
+                                        puertos 80 y 443 al público.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 3 · Requisitos de Implantación" data-role="entidad"
+                        data-label="3.3 Requisitos de seguridad" data-num="3.3">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">3.3</span><span class="role">Requisitos</span>
+                                </div>
+                                <h2 class="page-title">Requisitos de seguridad previos</h2>
+                                <div class="pill-list">
+                                    <span class="pill">Certificado SSL/TLS vigente</span>
+                                    <span class="pill">Credenciales de Supabase (URL + API Key)</span>
+                                    <span class="pill">Clave secreta para firma de JWT</span>
+                                    <span class="pill">Usuario de despliegue con permisos limitados</span>
+                                    <span class="pill">Acceso SSH mediante llave pública</span>
+                                </div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Recomendación</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Acceso al servidor</td>
+                                        <td>Autenticación por llave SSH, deshabilitar acceso por contraseña.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Variables sensibles</td>
+                                        <td>Nunca versionar el archivo <code>.env</code> en el repositorio.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Usuarios del sistema operativo</td>
+                                        <td>Ejecutar la aplicación con un usuario sin privilegios root.</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Un entorno de servidor verificado y asegurado, listo para iniciar el proceso de
+                                        instalación descrito en el Capítulo 4.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 4 · INSTALACIÓN COMPLETA ============ -->
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="Introducción al capítulo" data-num="4.0">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">04</div>
+                                    <h2>Instalación Completa</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--deudor); background:var(--deudor);">Procedimiento
+                                        técnico</span>
+                                    <p class="lede">Este capítulo detalla, paso a paso, el proceso de instalación del
+                                        sistema: preparación del servidor, instalación de dependencias, configuración
+                                        del backend y frontend, variables de entorno, base de datos, Supabase,
+                                        autenticación, repositorio y pruebas finales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.1 Preparación del servidor" data-num="4.1">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.1</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Preparación del servidor</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Dejar el servidor actualizado y listo para instalar las dependencias del sistema.
+                                    </p>
+                                </div>
+                                <ol class="steps">
+                                    <li>Conectarse al servidor mediante SSH.</li>
+                                    <li>Actualizar los paquetes del sistema operativo.</li>
+                                    <li>Crear un usuario dedicado para la aplicación (sin privilegios root).</li>
+                                    <li>Instalar herramientas básicas: git, curl, build-essential.</li>
+                                    <li>Configurar el firewall permitiendo solo los puertos necesarios.</li>
+                                </ol>
+                                <div class="code-block">sudo apt update &amp;&amp; sudo apt upgrade -y<br>sudo adduser
+                                    appuser<br>sudo apt install -y git curl build-essential<br>sudo ufw allow
+                                    22,80,443/tcp &amp;&amp; sudo ufw enable</div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp05.png" alt="Consola preparando el servidor"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 05</span>
+                                        <p>Consola mostrando la actualización del servidor y creación del usuario de
+                                            despliegue.</p><span class="path">imagenes/imp05.png</span>
+                                    </div>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Servidor actualizado, asegurado y con un usuario dedicado listo para alojar la
+                                        aplicación.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.2 Instalación de Node.js y Backend" data-num="4.2">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.2</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Instalación de Node.js y del Backend</h2>
+                                <ol class="steps">
+                                    <li>Instalar Node.js 18 LTS mediante NVM o el repositorio oficial.</li>
+                                    <li>Clonar el repositorio del backend desde GitHub.</li>
+                                    <li>Ingresar a la carpeta del proyecto backend.</li>
+                                    <li>Ejecutar la instalación de dependencias.</li>
+                                    <li>Verificar la versión instalada de Node y npm.</li>
+                                </ol>
+                                <div class="code-block">curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash
+                                    -<br>sudo apt install -y nodejs<br>git clone
+                                    https://github.com/organizacion/protestos-backend.git<br>cd protestos-backend<br>npm
+                                    install</div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp06.png" alt="Consola ejecutando npm install del backend"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 06</span>
+                                        <p>Consola ejecutando <code>npm install</code> sobre el proyecto backend.</p>
+                                        <span class="path">imagenes/imp06.png</span>
+                                    </div>
+                                </div>
+                                <div class="box validacion">
+                                    <h4>Validación</h4>
+                                    <p><code>node -v</code> debe mostrar v18.x o superior · <code>npm install</code>
+                                        debe finalizar sin errores.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.3 Instalación del Frontend" data-num="4.3">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.3</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Instalación del Frontend</h2>
+                                <ol class="steps">
+                                    <li>Clonar el repositorio del frontend desde GitHub.</li>
+                                    <li>Instalar las dependencias con npm.</li>
+                                    <li>Generar el build de producción.</li>
+                                    <li>Verificar que la carpeta de build se haya generado correctamente.</li>
+                                </ol>
+                                <div class="code-block">git clone
+                                    https://github.com/organizacion/protestos-frontend.git<br>cd
+                                    protestos-frontend<br>npm install<br>npm run build</div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp07.png" alt="Consola generando el build del frontend"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 07</span>
+                                        <p>Consola mostrando la generación exitosa del build de producción (carpeta
+                                            build/).</p><span class="path">imagenes/imp07.png</span>
+                                    </div>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Carpeta de archivos estáticos lista para ser publicada en el servidor web o CDN.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.4 Variables de entorno (.env)" data-num="4.4">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.4</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Configuración de variables de entorno (.env)</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Definir las variables necesarias para que el backend se conecte a la base de
+                                        datos, a Supabase y firme correctamente los tokens JWT.</p>
+                                </div>
+                                <div class="code-block">
+                                    PORT=4000<br>DATABASE_URL=postgresql://usuario:clave@host:5432/protestos<br>SUPABASE_URL=https://xxxx.supabase.co<br>SUPABASE_ANON_KEY=&lt;clave_publica&gt;<br>SUPABASE_SERVICE_ROLE_KEY=&lt;clave_privada&gt;<br>JWT_SECRET=&lt;clave_secreta_segura&gt;<br>JWT_EXPIRES_IN=8h<br>CORS_ORIGIN=https://protestos.saidvox.dev
+                                </div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp08.png" alt="Archivo .env con variables ocultas"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 08</span>
+                                        <p>Archivo <code>.env</code> configurado, con los valores sensibles ocultos.</p>
+                                        <span class="path">imagenes/imp08.png</span>
+                                    </div>
+                                </div>
+                                <div class="box validacion">
+                                    <h4>Validaciones</h4>
+                                    <p>El archivo <code>.env</code> nunca debe subirse al repositorio · Debe incluirse
+                                        en <code>.gitignore</code> · Las claves deben rotarse periódicamente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.5 Configuración de PostgreSQL" data-num="4.5">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.5</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Configuración de PostgreSQL</h2>
+                                <ol class="steps">
+                                    <li>Crear la base de datos <code>protestos</code> dentro del proyecto Supabase.</li>
+                                    <li>Definir el esquema de tablas: usuarios, protestos, solicitudes,
+                                        entidades_financieras, analistas, auditoria.</li>
+                                    <li>Configurar las relaciones y llaves foráneas.</li>
+                                    <li>Habilitar las políticas de seguridad a nivel de fila (RLS) según el rol.</li>
+                                </ol>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp09.png" alt="Editor de tablas de Supabase"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 09</span>
+                                        <p>Editor de tablas de Supabase mostrando el esquema de la base de datos.</p>
+                                        <span class="path">imagenes/imp09.png</span>
+                                    </div>
+                                </div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Tabla</th>
+                                        <th>Contenido</th>
+                                    </tr>
+                                    <tr>
+                                        <td>usuarios</td>
+                                        <td>Credenciales y rol de cada usuario del sistema.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>protestos</td>
+                                        <td>Registros de protestos y moras cargados por las entidades.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>solicitudes</td>
+                                        <td>Solicitudes de levantamiento y su estado.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>auditoria</td>
+                                        <td>Bitácora de acciones realizadas por los usuarios.</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.6 Configuración de Supabase y Storage" data-num="4.6">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.6</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Configuración de Supabase y Storage</h2>
+                                <ol class="steps">
+                                    <li>Crear el proyecto en Supabase.</li>
+                                    <li>Obtener la URL del proyecto y las claves API (anon y service role).</li>
+                                    <li>Crear el bucket de almacenamiento para documentos adjuntos.</li>
+                                    <li>Definir las políticas de acceso al bucket según el rol del usuario.</li>
+                                </ol>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp10.png" alt="Configuración de Storage en Supabase"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 10</span>
+                                        <p>Panel de Supabase Storage mostrando el bucket de documentos creado.</p><span
+                                            class="path">imagenes/imp10.png</span>
+                                    </div>
+                                </div>
+                                <div class="box validacion">
+                                    <h4>Validaciones</h4>
+                                    <p>El bucket debe restringir tipos de archivo permitidos (PDF, JPG, PNG) · El tamaño
+                                        máximo por archivo debe limitarse a 20 MB.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.7 Configuración de JWT y GitHub" data-num="4.7">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.7</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Configuración de JWT y del repositorio GitHub</h2>
+                                <div class="subhead">JWT</div>
+                                <p>Se define una clave secreta robusta (<code>JWT_SECRET</code>) utilizada por el
+                                    backend para firmar y verificar los tokens emitidos al iniciar sesión. Cada token
+                                    incluye el identificador del usuario y su rol, y expira automáticamente según el
+                                    tiempo configurado.</p>
+                                <div class="subhead">GitHub</div>
+                                <ol class="steps">
+                                    <li>Verificar acceso al repositorio de la organización.</li>
+                                    <li>Configurar la rama principal de producción (<code>main</code>).</li>
+                                    <li>Configurar claves de despliegue (deploy keys) si se usa integración continua.
+                                    </li>
+                                    <li>Registrar los secretos del pipeline (variables de entorno) en la configuración
+                                        del repositorio.</li>
+                                </ol>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp11.png" alt="Configuración del repositorio en GitHub"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 11</span>
+                                        <p>Repositorio en GitHub con las ramas y secretos de despliegue configurados.
+                                        </p><span class="path">imagenes/imp11.png</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.8 Datos semilla y migraciones" data-num="4.8">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.8</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Datos semilla y migraciones</h2>
+                                <ol class="steps">
+                                    <li>Ejecutar las migraciones para crear las tablas en el entorno destino.</li>
+                                    <li>Cargar los datos semilla: usuario administrador inicial, roles y parámetros
+                                        base.</li>
+                                    <li>Verificar la integridad referencial de las tablas creadas.</li>
+                                </ol>
+                                <div class="code-block">npm run migrate<br>npm run seed</div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp12.png" alt="Ejecución de migraciones"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 12</span>
+                                        <p>Consola mostrando la ejecución exitosa de migraciones y datos semilla.</p>
+                                        <span class="path">imagenes/imp12.png</span>
+                                    </div>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Base de datos con la estructura y datos mínimos necesarios para iniciar
+                                        operaciones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 4 · Instalación Completa" data-role="deudor"
+                        data-label="4.9 Pruebas de instalación" data-num="4.9">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">4.9</span><span class="role">Instalación</span>
+                                </div>
+                                <h2 class="page-title">Pruebas de instalación</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Verificar que backend, frontend y base de datos funcionen correctamente en
+                                        conjunto antes de continuar con el despliegue.</p>
+                                </div>
+                                <ol class="steps">
+                                    <li>Levantar el backend en modo local y confirmar que responde en el puerto
+                                        configurado.</li>
+                                    <li>Levantar el frontend y verificar que carga la pantalla de inicio de sesión.</li>
+                                    <li>Realizar un inicio de sesión de prueba con el usuario administrador semilla.
+                                    </li>
+                                    <li>Verificar la conexión a la base de datos y a Supabase Storage.</li>
+                                </ol>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp13.png"
+                                        alt="Consola mostrando el backend ejecutándose correctamente"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 13</span>
+                                        <p>Consola mostrando la ejecución satisfactoria del backend.</p><span
+                                            class="path">imagenes/imp13.png</span>
+                                    </div>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>El sistema responde correctamente y queda listo para ser desplegado en los
+                                        distintos ambientes descritos en el Capítulo 5.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 5 · DESPLIEGUE ============ -->
+                    <section class="page" data-group="Capítulo 5 · Despliegue" data-role="admin"
+                        data-label="Introducción al capítulo" data-num="5.0">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">05</div>
+                                    <h2>Despliegue</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--admin); background:var(--admin);">Puesta en marcha</span>
+                                    <p class="lede">El despliegue del sistema se organiza en tres ambientes
+                                        independientes — desarrollo, pruebas y producción — con el fin de validar cada
+                                        cambio antes de que impacte a los usuarios finales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 5 · Despliegue" data-role="admin"
+                        data-label="5.1 Ambiente de desarrollo" data-num="5.1">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">5.1</span><span class="role">Despliegue</span>
+                                </div>
+                                <h2 class="page-title">Ambiente de Desarrollo</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Permitir que el equipo técnico desarrolle y pruebe cambios de forma aislada.</p>
+                                </div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th>Detalle</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Rama de Git</td>
+                                        <td><code>develop</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Base de datos</td>
+                                        <td>Instancia independiente de Supabase (desarrollo)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Acceso</td>
+                                        <td>Restringido al equipo de desarrollo</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Un entorno de trabajo aislado que no afecta los datos ni la operación real del
+                                        sistema.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 5 · Despliegue" data-role="admin"
+                        data-label="5.2 Ambiente de pruebas" data-num="5.2">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">5.2</span><span class="role">Despliegue</span>
+                                </div>
+                                <h2 class="page-title">Ambiente de Pruebas (QA)</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Validar funcionalmente los cambios antes de promoverlos a producción.</p>
+                                </div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th>Detalle</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Rama de Git</td>
+                                        <td><code>staging</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Base de datos</td>
+                                        <td>Copia anonimizada de datos de referencia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Responsable</td>
+                                        <td>Equipo de QA / Cámara de Comercio de Ica</td>
+                                    </tr>
+                                </table>
+                                <div class="box validacion">
+                                    <h4>Criterios de aprobación</h4>
+                                    <p>Todas las funcionalidades críticas deben validarse manualmente · No deben existir
+                                        errores bloqueantes registrados.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 5 · Despliegue" data-role="admin"
+                        data-label="5.3 Ambiente de producción" data-num="5.3">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">5.3</span><span class="role">Despliegue</span>
+                                </div>
+                                <h2 class="page-title">Ambiente de Producción y publicación</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Publicar la versión estable y validada del sistema para su uso institucional.</p>
+                                </div>
+                                <ol class="steps">
+                                    <li>Fusionar la rama <code>staging</code> aprobada hacia <code>main</code>.</li>
+                                    <li>Ejecutar el build de producción del frontend.</li>
+                                    <li>Publicar el backend en el servidor de producción.</li>
+                                    <li>Apuntar el dominio <code>protestos.saidvox.dev</code> al nuevo despliegue.</li>
+                                    <li>Verificar el certificado SSL y el correcto funcionamiento general.</li>
+                                </ol>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp14.png" alt="Sistema en producción"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 14</span>
+                                        <p>Sistema accesible en producción sobre el dominio oficial.</p><span
+                                            class="path">imagenes/imp14.png</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 5 · Despliegue" data-role="admin"
+                        data-label="5.4 Versionamiento y rollback" data-num="5.4">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">5.4</span><span class="role">Despliegue</span>
+                                </div>
+                                <h2 class="page-title">Versionamiento y Rollback</h2>
+                                <p>Cada despliegue a producción debe quedar identificado mediante una etiqueta (tag) de
+                                    versión semántica (por ejemplo, <code>v1.2.0</code>), lo que permite ubicar
+                                    exactamente el código publicado en cualquier momento.</p>
+                                <div class="subhead">Procedimiento de rollback</div>
+                                <ol class="steps">
+                                    <li>Identificar la última versión estable anterior mediante el historial de tags.
+                                    </li>
+                                    <li>Restaurar el código de dicha versión en el servidor.</li>
+                                    <li>Restaurar el respaldo de base de datos correspondiente si aplica.</li>
+                                    <li>Verificar el funcionamiento del sistema restaurado.</li>
+                                </ol>
+                                <div class="box validacion">
+                                    <h4>Recomendación</h4>
+                                    <p>Nunca desplegar directamente a producción sin haber pasado por el ambiente de
+                                        pruebas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 5 · Despliegue" data-role="admin"
+                        data-label="5.5 Checklist de despliegue" data-num="5.5">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">5.5</span><span class="role">Despliegue</span>
+                                </div>
+                                <h2 class="page-title">Checklist de despliegue a producción</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Verificación</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Pruebas funcionales completadas en QA</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Variables de entorno de producción configuradas</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Respaldo de base de datos previo generado</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Certificado SSL vigente</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Etiqueta de versión (tag) creada</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monitoreo activo posterior al despliegue</td>
+                                        <td>☐</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 6 · CONFIGURACIÓN ============ -->
+                    <section class="page" data-group="Capítulo 6 · Configuración" data-role="analista"
+                        data-label="Introducción al capítulo" data-num="6.0">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">06</div>
+                                    <h2>Configuración Inicial</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--analista); background:var(--analista);">Puesta a
+                                        punto</span>
+                                    <p class="lede">Una vez desplegado el sistema, es necesario configurar los usuarios
+                                        iniciales, los roles, los permisos y los parámetros institucionales antes de
+                                        habilitar el acceso a los usuarios finales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 6 · Configuración" data-role="analista"
+                        data-label="6.1 Usuarios, roles y permisos" data-num="6.1">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">6.1</span><span
+                                        class="role">Configuración</span></div>
+                                <h2 class="page-title">Usuarios, roles y permisos</h2>
+                                <ol class="steps">
+                                    <li>Crear la cuenta del Administrador principal.</li>
+                                    <li>Verificar la asignación correcta del rol en la base de datos.</li>
+                                    <li>Definir los permisos asociados a cada rol (Administrador, Analista, Entidad
+                                        Financiera, Deudor).</li>
+                                </ol>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Rol</th>
+                                        <th>Nivel de acceso</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Administrador</td>
+                                        <td>Acceso total al sistema y a la configuración.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Analista</td>
+                                        <td>Acceso a solicitudes asignadas por su entidad.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Entidad Financiera</td>
+                                        <td>Acceso a la carga y consulta de sus propios protestos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Deudor</td>
+                                        <td>Acceso restringido a su propia información.</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 6 · Configuración" data-role="analista"
+                        data-label="6.2 Entidades financieras y analistas" data-num="6.2">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">6.2</span><span
+                                        class="role">Configuración</span></div>
+                                <h2 class="page-title">Registro inicial de entidades financieras y analistas</h2>
+                                <p>Como parte de la puesta en marcha, el Administrador debe registrar las entidades
+                                    financieras autorizadas y asignar al menos un analista por entidad, de modo que el
+                                    flujo de solicitudes pueda operar desde el primer día.</p>
+                                <div class="box validacion">
+                                    <h4>Validación previa</h4>
+                                    <p>Confirmar el RUC y razón social de cada entidad financiera con la Cámara de
+                                        Comercio de Ica antes de registrarla en el sistema.</p>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Entidades financieras y analistas operativos, listos para recibir y revisar
+                                        solicitudes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 6 · Configuración" data-role="analista"
+                        data-label="6.3 Parámetros y configuración inicial" data-num="6.3">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">6.3</span><span
+                                        class="role">Configuración</span></div>
+                                <h2 class="page-title">Parámetros y configuración inicial del sistema</h2>
+                                <div class="pill-list">
+                                    <span class="pill">Nombre institucional</span><span
+                                        class="pill">Logotipo</span><span class="pill">Dominio oficial</span>
+                                    <span class="pill">Correo de soporte</span><span class="pill">Formatos
+                                        descargables</span><span class="pill">Tiempos de expiración de sesión</span>
+                                </div>
+                                <p>Estos parámetros se configuran una única vez durante la implantación y pueden ser
+                                    ajustados posteriormente por el Administrador desde el panel correspondiente.</p>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>El sistema queda personalizado con la identidad institucional de la Cámara de
+                                        Comercio de Ica y listo para operar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 7 · SEGURIDAD ============ -->
+                    <section class="page" data-group="Capítulo 7 · Seguridad" data-role="entidad"
+                        data-label="Introducción al capítulo" data-num="7.0">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">07</div>
+                                    <h2>Seguridad</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--entidad); background:var(--entidad);">Protección del
+                                        sistema</span>
+                                    <p class="lede">Este capítulo describe los mecanismos de autenticación,
+                                        autorización, auditoría, respaldo y buenas prácticas que protegen la
+                                        confidencialidad, integridad y disponibilidad de la información gestionada por
+                                        el sistema.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 7 · Seguridad" data-role="entidad"
+                        data-label="7.1 JWT, roles y permisos" data-num="7.1">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">7.1</span><span class="role">Seguridad</span>
+                                </div>
+                                <h2 class="page-title">Autenticación JWT y control de acceso por roles</h2>
+                                <p>Cada usuario que inicia sesión recibe un token JWT firmado con la clave secreta del
+                                    servidor. Este token contiene el identificador del usuario y su rol, y debe enviarse
+                                    en cada petición para acceder a los recursos protegidos de la API.</p>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Elemento del token</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Payload</td>
+                                        <td>ID de usuario, rol y fecha de expiración.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Firma</td>
+                                        <td>Generada con <code>JWT_SECRET</code>, verificada en cada petición.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Expiración</td>
+                                        <td>Configurable (por defecto, 8 horas).</td>
+                                    </tr>
+                                </table>
+                                <div class="box validacion">
+                                    <h4>Control de acceso</h4>
+                                    <p>Cada endpoint del backend valida el rol contenido en el token antes de ejecutar
+                                        la acción solicitada, impidiendo el acceso entre perfiles no autorizados.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 7 · Seguridad" data-role="entidad"
+                        data-label="7.2 Auditoría y logs" data-num="7.2">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">7.2</span><span class="role">Seguridad</span>
+                                </div>
+                                <h2 class="page-title">Auditoría y registro de logs</h2>
+                                <p>Todas las acciones relevantes (inicio de sesión, creación de registros, aprobaciones,
+                                    rechazos) quedan registradas en la tabla de auditoría, junto con el usuario
+                                    responsable, la fecha, la hora y la dirección IP de origen.</p>
+                                <div class="pill-list">
+                                    <span class="pill">Logs de aplicación</span><span class="pill">Logs de acceso al
+                                        servidor</span><span class="pill">Registros de auditoría en base de datos</span>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Trazabilidad completa de la actividad del sistema para fines de control y
+                                        cumplimiento.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 7 · Seguridad" data-role="entidad"
+                        data-label="7.3 Políticas de backup y restore" data-num="7.3">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">7.3</span><span class="role">Seguridad</span>
+                                </div>
+                                <h2 class="page-title">Políticas de respaldo (backup) y restauración</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Tipo de respaldo</th>
+                                        <th>Frecuencia</th>
+                                        <th>Retención</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Backup completo de base de datos</td>
+                                        <td>Diario</td>
+                                        <td>30 días</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Backup de archivos (Storage)</td>
+                                        <td>Semanal</td>
+                                        <td>90 días</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Backup de configuración del servidor</td>
+                                        <td>Mensual</td>
+                                        <td>6 meses</td>
+                                    </tr>
+                                </table>
+                                <div class="subhead">Procedimiento de restauración</div>
+                                <ol class="steps">
+                                    <li>Seleccionar el punto de respaldo requerido.</li>
+                                    <li>Restaurar la base de datos en un entorno controlado.</li>
+                                    <li>Validar la integridad de los datos restaurados.</li>
+                                    <li>Aplicar la restauración al ambiente definitivo si corresponde.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 7 · Seguridad" data-role="entidad"
+                        data-label="7.4 Gestión de contraseñas y buenas prácticas" data-num="7.4">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">7.4</span><span class="role">Seguridad</span>
+                                </div>
+                                <h2 class="page-title">Gestión de contraseñas y buenas prácticas</h2>
+                                <ul style="padding-left:20px; line-height:1.9;">
+                                    <li>Las contraseñas se almacenan siempre cifradas (hash) y nunca en texto plano.
+                                    </li>
+                                    <li>Se exige una longitud y complejidad mínima al momento del registro.</li>
+                                    <li>Las claves de servicios externos (Supabase, JWT) deben rotarse periódicamente.
+                                    </li>
+                                    <li>El acceso administrativo al servidor debe limitarse al personal autorizado.</li>
+                                    <li>Se recomienda habilitar autenticación de dos factores para el rol Administrador
+                                        cuando sea posible.</li>
+                                </ul>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Un sistema con controles de seguridad alineados a buenas prácticas de la
+                                        industria.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 8 · MANTENIMIENTO ============ -->
+                    <section class="page" data-group="Capítulo 8 · Mantenimiento" data-role="deudor"
+                        data-label="Introducción al capítulo" data-num="8.0">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">08</div>
+                                    <h2>Mantenimiento del Sistema</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--deudor); background:var(--deudor);">Sostenibilidad
+                                        operativa</span>
+                                    <p class="lede">El mantenimiento del sistema es un proceso continuo orientado a
+                                        preservar su disponibilidad, rendimiento y seguridad a lo largo del tiempo. Este
+                                        capítulo define la estrategia institucional de mantenimiento adoptada para el
+                                        Sistema Digital de Gestión de Protestos y Moras, con énfasis en el
+                                        <b>mantenimiento proactivo</b> como enfoque principal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 8 · Mantenimiento" data-role="deudor"
+                        data-label="8.1 Objetivo y estrategia institucional" data-num="8.1">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">8.1</span><span
+                                        class="role">Mantenimiento</span></div>
+                                <h2 class="page-title">Objetivo y estrategia institucional de mantenimiento</h2>
+                                <div class="box objetivo">
+                                    <h4>Objetivo</h4>
+                                    <p>Garantizar la continuidad, estabilidad y evolución controlada del sistema
+                                        mediante un plan de mantenimiento estructurado, que reduzca los tiempos de
+                                        indisponibilidad y anticipe fallos antes de que impacten al usuario.</p>
+                                </div>
+                                <p>La Cámara de Comercio de Ica adopta el mantenimiento como una función permanente
+                                    dentro del ciclo de vida del sistema, no como una actividad aislada posterior a la
+                                    implantación. Esta estrategia contempla la combinación de distintos enfoques de
+                                    mantenimiento, priorizando aquel que ofrezca la mejor relación entre costo,
+                                    disponibilidad y prevención de incidentes.</p>
+                                <div class="pill-list">
+                                    <span class="pill">Disponibilidad</span><span class="pill">Prevención</span><span
+                                        class="pill">Trazabilidad</span><span class="pill">Mejora continua</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 8 · Mantenimiento" data-role="deudor"
+                        data-label="8.2 Tipos de mantenimiento" data-num="8.2">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">8.2</span><span
+                                        class="role">Mantenimiento</span></div>
+                                <h2 class="page-title">Tipos de mantenimiento considerados</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                        <th>Momento de aplicación</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Reactivo</td>
+                                        <td>Se ejecuta después de que ocurre una falla o incidente reportado por los
+                                            usuarios.</td>
+                                        <td>Ante fallos ya manifestados.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Preventivo</td>
+                                        <td>Se ejecuta de forma programada, sin que exista una falla, para reducir la
+                                            probabilidad de que ocurra.</td>
+                                        <td>Según cronograma fijo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Predictivo</td>
+                                        <td>Se basa en el análisis de métricas y tendencias del sistema para anticipar
+                                            fallos antes de que ocurran.</td>
+                                        <td>Según comportamiento observado.</td>
+                                    </tr>
+                                </table>
+                                <p>Si bien los tres enfoques conviven dentro de la operación del sistema, el
+                                    mantenimiento reactivo se reserva únicamente para incidentes imprevistos, mientras
+                                    que el preventivo y el predictivo se integran dentro de una estrategia superior: el
+                                    <b>mantenimiento proactivo</b>, descrito en la siguiente sección.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 8 · Mantenimiento" data-role="deudor"
+                        data-label="8.3 Mantenimiento proactivo" data-num="8.3">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">8.3</span><span
+                                        class="role">Mantenimiento</span></div>
+                                <h2 class="page-title">Mantenimiento Proactivo (estrategia seleccionada)</h2>
+                                <div class="box objetivo">
+                                    <h4>Estrategia adoptada</h4>
+                                    <p>El sistema adopta el <b>mantenimiento proactivo</b> como estrategia principal,
+                                        combinando actividades preventivas programadas con análisis predictivo continuo
+                                        del comportamiento del sistema.</p>
+                                </div>
+                                <div class="subhead">Justificación de la elección</div>
+                                <ul style="padding-left:20px; line-height:1.9;">
+                                    <li>El sistema opera sobre servicios gestionados (Supabase) que exponen métricas en
+                                        tiempo real, facilitando el análisis predictivo.</li>
+                                    <li>La naturaleza institucional del sistema exige alta disponibilidad, especialmente
+                                        durante los periodos de carga masiva de protestos por parte de las entidades
+                                        financieras.</li>
+                                    <li>Anticipar fallos reduce el impacto sobre los usuarios deudores, cuyos trámites
+                                        tienen plazos legales asociados.</li>
+                                    <li>Un enfoque puramente reactivo generaría costos mayores por indisponibilidad y
+                                        pérdida de confianza institucional.</li>
+                                </ul>
+                                <div class="subhead">Componentes del mantenimiento proactivo</div>
+                                <div class="pill-list">
+                                    <span class="pill">Revisión periódica programada</span>
+                                    <span class="pill">Monitoreo continuo de métricas</span>
+                                    <span class="pill">Análisis de tendencias de uso</span>
+                                    <span class="pill">Actualización planificada de dependencias</span>
+                                    <span class="pill">Pruebas de carga periódicas</span>
+                                </div>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Reducción de incidentes no planificados y extensión de la vida útil del sistema
+                                        mediante intervenciones anticipadas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 8 · Mantenimiento" data-role="deudor"
+                        data-label="8.4 Plan anual de mantenimiento" data-num="8.4">
+                        <div class="page-card" style="--accent:var(--deudor);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">8.4</span><span
+                                        class="role">Mantenimiento</span></div>
+                                <h2 class="page-title">Plan anual de mantenimiento proactivo</h2>
+                                <p>El siguiente cronograma resume las actividades de mantenimiento programadas, su
+                                    frecuencia, el responsable institucional y el indicador (KPI) utilizado para medir
+                                    su cumplimiento.</p>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Frecuencia</th>
+                                        <th>Responsable</th>
+                                        <th>Indicador (KPI)</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Revisión de logs y errores del sistema</td>
+                                        <td>Diaria</td>
+                                        <td>Soporte técnico</td>
+                                        <td>N.º de incidentes detectados antes del reporte del usuario</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monitoreo de disponibilidad y rendimiento</td>
+                                        <td>Continua (automatizada)</td>
+                                        <td>Equipo de infraestructura</td>
+                                        <td>% de disponibilidad mensual (uptime)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Respaldo de base de datos</td>
+                                        <td>Diaria</td>
+                                        <td>Equipo de infraestructura</td>
+                                        <td>% de backups completados exitosamente</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Revisión de espacio en disco y recursos</td>
+                                        <td>Semanal</td>
+                                        <td>Soporte técnico</td>
+                                        <td>Uso de recursos por debajo del umbral crítico (80%)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Actualización de dependencias y parches de seguridad</td>
+                                        <td>Mensual</td>
+                                        <td>Equipo de desarrollo</td>
+                                        <td>N.º de dependencias desactualizadas</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pruebas de carga y rendimiento</td>
+                                        <td>Trimestral</td>
+                                        <td>Equipo de desarrollo</td>
+                                        <td>Tiempo de respuesta promedio bajo carga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Auditoría de seguridad y accesos</td>
+                                        <td>Trimestral</td>
+                                        <td>Administrador del sistema</td>
+                                        <td>N.º de hallazgos de seguridad resueltos</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Revisión de la estrategia de respaldo y recuperación</td>
+                                        <td>Semestral</td>
+                                        <td>Equipo de infraestructura</td>
+                                        <td>Tiempo de restauración simulado (RTO)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Evaluación integral del plan de mantenimiento</td>
+                                        <td>Anual</td>
+                                        <td>Cámara de Comercio de Ica / Equipo técnico</td>
+                                        <td>Cumplimiento global del plan (%)</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Un sistema con métricas de disponibilidad estables, incidentes anticipados y un
+                                        historial documentado que respalde la mejora continua de la plataforma.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 9 · MONITOREO ============ -->
+                    <section class="page" data-group="Capítulo 9 · Monitoreo" data-role="admin"
+                        data-label="Introducción al capítulo" data-num="9.0">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">09</div>
+                                    <h2>Monitoreo</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--admin); background:var(--admin);">Observabilidad</span>
+                                    <p class="lede">El monitoreo permanente del sistema permite detectar de forma
+                                        temprana comportamientos anómalos, cuellos de botella y riesgos de
+                                        indisponibilidad, siendo la base operativa del mantenimiento proactivo descrito
+                                        en el capítulo anterior.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 9 · Monitoreo" data-role="admin"
+                        data-label="9.1 Logs y recursos del servidor" data-num="9.1">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">9.1</span><span class="role">Monitoreo</span>
+                                </div>
+                                <h2 class="page-title">Monitoreo de logs y recursos del servidor</h2>
+                                <div class="pill-list">
+                                    <span class="pill">Uso de CPU</span><span class="pill">Uso de memoria
+                                        RAM</span><span class="pill">Espacio en disco</span>
+                                    <span class="pill">Logs de aplicación</span><span class="pill">Logs de
+                                        errores</span>
+                                </div>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp15.png" alt="Panel de monitoreo de recursos"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 15</span>
+                                        <p>Panel de monitoreo mostrando el consumo de CPU, RAM y disco del servidor.</p>
+                                        <span class="path">imagenes/imp15.png</span>
+                                    </div>
+                                </div>
+                                <div class="box validacion">
+                                    <h4>Umbrales recomendados</h4>
+                                    <p>CPU y RAM por debajo del 80% de uso sostenido · Espacio en disco por debajo del
+                                        85% de ocupación.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 9 · Monitoreo" data-role="admin"
+                        data-label="9.2 Disponibilidad, alertas y dashboards" data-num="9.2">
+                        <div class="page-card" style="--accent:var(--admin);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">9.2</span><span class="role">Monitoreo</span>
+                                </div>
+                                <h2 class="page-title">Disponibilidad, alertas, métricas y dashboards</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Métrica</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Uptime</td>
+                                        <td>Porcentaje de tiempo en que el sistema estuvo disponible.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tiempo de respuesta</td>
+                                        <td>Latencia promedio de las peticiones a la API.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tasa de errores</td>
+                                        <td>Porcentaje de peticiones que devuelven error.</td>
+                                    </tr>
+                                </table>
+                                <p>Ante la superación de un umbral crítico, el sistema de monitoreo debe generar una
+                                    alerta automática (correo electrónico o notificación) dirigida al equipo de soporte
+                                    técnico, permitiendo una respuesta oportuna dentro del marco del mantenimiento
+                                    proactivo.</p>
+                                <div class="img-slot">
+                                    <img src="imagenes/imp16.png" alt="Dashboard de métricas"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="img-fallback"><span class="img-num">Imagen 16</span>
+                                        <p>Dashboard con métricas de disponibilidad y tiempos de respuesta.</p><span
+                                            class="path">imagenes/imp16.png</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 10 · RECUPERACIÓN ANTE DESASTRES ============ -->
+                    <section class="page" data-group="Capítulo 10 · Recuperación ante Desastres" data-role="analista"
+                        data-label="Introducción al capítulo" data-num="10.0">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">10</div>
+                                    <h2>Recuperación ante Desastres</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--analista); background:var(--analista);">Continuidad del
+                                        servicio</span>
+                                    <p class="lede">Este capítulo define el procedimiento a seguir ante un incidente
+                                        crítico que comprometa la disponibilidad o integridad del sistema, garantizando
+                                        la restauración del servicio dentro de los tiempos institucionalmente
+                                        aceptables.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 10 · Recuperación ante Desastres" data-role="analista"
+                        data-label="10.1 Backups y restore" data-num="10.1">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">10.1</span><span
+                                        class="role">Recuperación</span></div>
+                                <h2 class="page-title">Backups y restauración</h2>
+                                <p>Los respaldos automáticos gestionados por Supabase, junto con respaldos adicionales
+                                    programados por el equipo de infraestructura, constituyen la base para cualquier
+                                    proceso de recuperación ante desastres.</p>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Fuente del respaldo</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Base de datos</td>
+                                        <td>Backup automático diario de Supabase + exportación adicional externa</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Archivos adjuntos</td>
+                                        <td>Réplica del bucket de Supabase Storage</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Código fuente</td>
+                                        <td>Repositorio GitHub (historial completo de versiones)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 10 · Recuperación ante Desastres" data-role="analista"
+                        data-label="10.2 Plan de contingencia (RPO/RTO)" data-num="10.2">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">10.2</span><span
+                                        class="role">Recuperación</span></div>
+                                <h2 class="page-title">Plan de contingencia: RPO y RTO</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Indicador</th>
+                                        <th>Definición</th>
+                                        <th>Meta institucional</th>
+                                    </tr>
+                                    <tr>
+                                        <td>RPO (Recovery Point Objective)</td>
+                                        <td>Máxima pérdida de datos aceptable, medida en tiempo.</td>
+                                        <td>24 horas</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RTO (Recovery Time Objective)</td>
+                                        <td>Tiempo máximo aceptable para restaurar el servicio.</td>
+                                        <td>4 horas</td>
+                                    </tr>
+                                </table>
+                                <div class="box validacion">
+                                    <h4>Escenarios contemplados</h4>
+                                    <p>Falla del servidor de aplicación · Corrupción de base de datos · Pérdida de
+                                        acceso al proveedor Supabase · Incidente de seguridad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 10 · Recuperación ante Desastres" data-role="analista"
+                        data-label="10.3 Procedimientos y checklist" data-num="10.3">
+                        <div class="page-card" style="--accent:var(--analista);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">10.3</span><span
+                                        class="role">Recuperación</span></div>
+                                <h2 class="page-title">Procedimiento de recuperación y checklist</h2>
+                                <ol class="steps">
+                                    <li>Declarar el incidente y notificar al equipo responsable.</li>
+                                    <li>Identificar el punto de restauración más reciente disponible.</li>
+                                    <li>Restaurar base de datos y archivos en un entorno controlado.</li>
+                                    <li>Validar la integridad de la información restaurada.</li>
+                                    <li>Redirigir el tráfico al entorno restaurado.</li>
+                                    <li>Documentar el incidente y las lecciones aprendidas.</li>
+                                </ol>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Checklist post-incidente</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Servicio restaurado dentro del RTO definido</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pérdida de datos dentro del RPO definido</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Incidente documentado en la bitácora</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Causa raíz identificada</td>
+                                        <td>☐</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 11 · SOPORTE ============ -->
+                    <section class="page" data-group="Capítulo 11 · Soporte" data-role="entidad"
+                        data-label="Introducción al capítulo" data-num="11.0">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="chapter-cover">
+                                    <div class="big-n">11</div>
+                                    <h2>Soporte Técnico</h2>
+                                    <span class="role-tag"
+                                        style="--accent:var(--entidad); background:var(--entidad);">Atención y
+                                        escalamiento</span>
+                                    <p class="lede">Este capítulo define la estructura de atención de incidentes y
+                                        solicitudes de soporte del sistema, así como los niveles de escalamiento y los
+                                        acuerdos de servicio (SLA) asociados.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 11 · Soporte" data-role="entidad"
+                        data-label="11.1 Mesa de ayuda, niveles y SLA" data-num="11.1">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">11.1</span><span class="role">Soporte</span>
+                                </div>
+                                <h2 class="page-title">Mesa de ayuda, niveles de escalamiento y SLA</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Nivel</th>
+                                        <th>Responsable</th>
+                                        <th>Tipo de incidente</th>
+                                        <th>Tiempo de atención (SLA)</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Nivel 1</td>
+                                        <td>Soporte técnico institucional</td>
+                                        <td>Consultas y errores de uso</td>
+                                        <td>4 horas hábiles</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nivel 2</td>
+                                        <td>Equipo de desarrollo</td>
+                                        <td>Errores funcionales del sistema</td>
+                                        <td>1 día hábil</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nivel 3</td>
+                                        <td>Equipo de infraestructura</td>
+                                        <td>Incidentes críticos de disponibilidad</td>
+                                        <td>4 horas (todo horario)</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado">
+                                    <h4>Resultado esperado</h4>
+                                    <p>Una atención escalonada, con tiempos de respuesta claros según la severidad del
+                                        incidente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 11 · Soporte" data-role="entidad"
+                        data-label="11.2 Gestión de incidentes y cambios" data-num="11.2">
+                        <div class="page-card" style="--accent:var(--entidad);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">11.2</span><span class="role">Soporte</span>
+                                </div>
+                                <h2 class="page-title">Gestión de incidentes y gestión de cambios</h2>
+                                <div class="subhead">Gestión de incidentes</div>
+                                <ol class="steps">
+                                    <li>Registro del incidente en la bitácora de soporte.</li>
+                                    <li>Clasificación por severidad e impacto.</li>
+                                    <li>Asignación al nivel de escalamiento correspondiente.</li>
+                                    <li>Resolución y cierre documentado del incidente.</li>
+                                </ol>
+                                <div class="subhead">Gestión de cambios</div>
+                                <p>Todo cambio significativo sobre el sistema en producción debe documentarse, pasar por
+                                    el ambiente de pruebas y contar con aprobación formal antes de su despliegue,
+                                    conforme a lo establecido en el Capítulo 5.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ============ CAP 12 · ANEXOS ============ -->
+                    <section class="page" data-group="Capítulo 12 · Anexos" data-role="back" data-label="12.1 Glosario"
+                        data-num="12.1">
+                        <div class="page-card" style="--accent:var(--back);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">12.1</span><span class="role">Anexos</span>
+                                </div>
+                                <h2 class="page-title">Glosario técnico</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Término</th>
+                                        <th>Definición</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">JWT</td>
+                                        <td>JSON Web Token; mecanismo de autenticación basado en tokens firmados.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">RLS</td>
+                                        <td>Row Level Security; políticas de seguridad a nivel de fila en
+                                            PostgreSQL/Supabase.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">RPO</td>
+                                        <td>Recovery Point Objective; máxima pérdida de datos tolerable ante un
+                                            incidente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">RTO</td>
+                                        <td>Recovery Time Objective; tiempo máximo aceptable para restaurar el servicio.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">SLA</td>
+                                        <td>Service Level Agreement; acuerdo de nivel de servicio.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">Mantenimiento proactivo</td>
+                                        <td>Estrategia de mantenimiento que combina prevención y análisis predictivo
+                                            para anticipar fallos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">Uptime</td>
+                                        <td>Porcentaje de tiempo en que un sistema se encuentra disponible.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gloss-term">Rollback</td>
+                                        <td>Reversión del sistema a una versión anterior estable.</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 12 · Anexos" data-role="back"
+                        data-label="12.2 Checklist de implantación" data-num="12.2">
+                        <div class="page-card" style="--accent:var(--back);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">12.2</span><span class="role">Anexos</span>
+                                </div>
+                                <h2 class="page-title">Checklist de implantación y post-implantación</h2>
+                                <div class="subhead">Checklist de implantación</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Verificación</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Servidor preparado y asegurado</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Backend y Frontend instalados correctamente</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Variables de entorno configuradas</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Base de datos migrada y con datos semilla</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Certificado SSL activo</td>
+                                        <td>☐</td>
+                                    </tr>
+                                </table>
+                                <div class="subhead">Checklist post-implantación</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Verificación</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Monitoreo activo y alertas configuradas</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Plan de mantenimiento proactivo en ejecución</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Respaldo automático verificado</td>
+                                        <td>☐</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Usuarios y roles iniciales configurados</td>
+                                        <td>☐</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page" data-group="Capítulo 12 · Anexos" data-role="back"
+                        data-label="12.3 Contacto e historial" data-num="12.3">
+                        <div class="page-card" style="--accent:var(--back);">
+                            <div class="page-inner">
+                                <div class="page-kicker"><span class="n">12.3</span><span class="role">Anexos</span>
+                                </div>
+                                <h2 class="page-title">Contacto de soporte e historial de cambios del manual</h2>
+                                <div class="subhead">Contacto de soporte</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Información</th>
+                                        <th>Detalle</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Institución</td>
+                                        <td>Cámara de Comercio de Ica</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sistema</td>
+                                        <td>Sistema Digital de Gestión de Protestos y Moras</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Correo de soporte</td>
+                                        <td>soporte@camaraica.pe <i>(referencial — reemplazar por el oficial)</i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Horario de atención</td>
+                                        <td>Lunes a viernes, 8:30 a. m. – 5:30 p. m.</td>
+                                    </tr>
+                                </table>
+                                <div class="divider"></div>
+                                <div class="subhead">Historial de cambios del manual</div>
+                                <table class="info-table">
+                                    <tr>
+                                        <th>Versión</th>
+                                        <th>Fecha</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1.0</td>
+                                        <td>Julio 2026</td>
+                                        <td>Elaboración inicial del Manual de Implantación.</td>
+                                    </tr>
+                                </table>
+                                <div class="box resultado" style="margin-top:30px;">
+                                    <h4>Fin del manual</h4>
+                                    <p>Este documento cubre la arquitectura, requisitos, instalación, despliegue,
+                                        configuración, seguridad, mantenimiento proactivo, monitoreo, recuperación ante
+                                        desastres y soporte técnico del sistema.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="pager">
+                    <button id="prevBtn"><span class="lbl">← Anterior</span><span class="txt"
+                            id="prevTxt">—</span></button>
+                    <button id="nextBtn" class="next-btn"><span class="lbl">Siguiente →</span><span class="txt"
+                            id="nextTxt">—</span></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const viewport = document.getElementById('viewport');
+            const pages = Array.from(document.querySelectorAll('.page'));
+            const navScroll = document.getElementById('navScroll');
+            const tocList = document.getElementById('tocList');
+            const breadcrumb = document.getElementById('breadcrumb');
+            const progressBar = document.getElementById('progressBar');
+            const folioCount = document.getElementById('folioCount');
+            const pageCounter = document.getElementById('pageCounter');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevTxt = document.getElementById('prevTxt');
+            const nextTxt = document.getElementById('nextTxt');
+            const sidebar = document.getElementById('sidebar');
+            const toggleSidebar = document.getElementById('toggleSidebar');
+
+            const total = pages.length;
+            let current = 0;
+
+            const dotColor = { front: '#c79a3c', admin: '#16233f', analista: '#a9762f', entidad: '#28564f', deudor: '#8a2e39', back: '#8a7a5c' };
+
+            let lastGroup = null;
+            let navItems = [];
+            pages.forEach((p, i) => {
+                const group = p.dataset.group;
+                const label = p.dataset.label;
+                const num = p.dataset.num;
+                const role = p.dataset.role;
+                if (group !== lastGroup) {
+                    const gTitle = document.createElement('div');
+                    gTitle.className = 'nav-group-title';
+                    gTitle.textContent = group;
+                    navScroll.appendChild(gTitle);
+                    lastGroup = group;
+                }
+                const item = document.createElement('div');
+                item.className = 'nav-item';
+                item.style.setProperty('--dot', dotColor[role] || '#c79a3c');
+                item.innerHTML = '<span class="nav-dot"></span><span class="n">' + (num !== '—' ? num : '') + '</span><span>' + label + '</span>';
+                item.addEventListener('click', () => { goTo(i); if (window.innerWidth <= 900) { sidebar.classList.remove('open'); } });
+                navScroll.appendChild(item);
+                navItems.push(item);
+
+                if (tocList) {
+                    const li = document.createElement('li');
+                    li.innerHTML = '<span>' + (num !== '—' ? num + '. ' : '') + label + '</span><span style="font-family:\'IBM Plex Mono\',monospace;color:var(--ink-soft);font-size:11px;">' + (i + 1) + '</span>';
+                    li.addEventListener('click', () => goTo(i));
+                    tocList.appendChild(li);
+                }
+            });
+
+            function goTo(i) {
+                if (i < 0 || i >= total) return;
+                pages[current].classList.remove('active');
+                current = i;
+                pages[current].classList.add('active');
+                navItems.forEach((it, idx) => it.classList.toggle('active', idx === current));
+                const activeNav = navItems[current];
+                if (activeNav) activeNav.scrollIntoView({ block: 'center', behavior: 'smooth' });
+
+                breadcrumb.textContent = pages[current].dataset.group + ' · ' + pages[current].dataset.label;
+                const pct = Math.round(((current + 1) / total) * 100);
+                progressBar.style.width = pct + '%';
+                const cStr = String(current + 1).padStart(2, '0');
+                const tStr = String(total).padStart(2, '0');
+                folioCount.textContent = cStr + ' / ' + tStr;
+                pageCounter.textContent = cStr + ' / ' + tStr;
+
+                prevBtn.disabled = current === 0;
+                nextBtn.disabled = current === total - 1;
+                prevTxt.textContent = current > 0 ? pages[current - 1].dataset.label : '—';
+                nextTxt.textContent = current < total - 1 ? pages[current + 1].dataset.label : '—';
+
+                viewport.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+            }
+
+            prevBtn.addEventListener('click', () => goTo(current - 1));
+            nextBtn.addEventListener('click', () => goTo(current + 1));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') goTo(current + 1);
+                if (e.key === 'ArrowLeft') goTo(current - 1);
+            });
+            toggleSidebar.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+            goTo(0);
+        })();
+    </script>
+</body>
+
+</html>
